@@ -11,10 +11,20 @@
  */
 Event::listen('evolution.OnManagerMenuPrerender', function($params) {
     if (evo()->hasPermission('sapi_manager')) {
+        // Same glyph as images/logo.svg, inline with currentColor so it takes the menu colour like other items.
+        $iconHtml = '<i class="fa fa-plug"></i>';
+        if (function_exists('svg')) {
+            $iconHtml = svg('tabler-api-app', '', [
+                'aria-hidden' => 'true',
+                'focusable' => 'false',
+                'style' => 'flex:0 0 auto;display:inline-block;',
+            ])->toHtml();
+        }
+
         $menu['sapi'] = [
             'sapi',
             'tools',
-            '<img src="' . asset('site/sapi.svg') . '" width="20" height="20" style="display:inline-block;vertical-align:middle;margin-right:8px;transition:filter 0.2s ease;" class="sapi-logo">' .  __('sApi::global.title'),
+            $iconHtml . __('sApi::global.title'),
             route('sApi.dashboard'),
             __('sApi::global.title'),
             "",

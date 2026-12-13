@@ -65,6 +65,11 @@ foreach (array_unique($matches[1]) as $asset) {
 }
 $assert(!str_contains($views, 'sApi::asset('), 'views do not call undefined sApi::asset()');
 
+// The manager menu icon follows the menu colour: an inline Tabler SVG, not the coloured logo image.
+$plugin = (string) file_get_contents($root . '/plugins/sApiPlugin.php');
+$assert(str_contains($plugin, "svg('tabler-api-app'"), 'menu icon is the inline tabler-api-app SVG');
+$assert(!str_contains($plugin, '<img'), 'menu icon is not an <img> with fixed colours');
+
 // Every referenced package class must exist (a missing file broke the manager routes page).
 $srcFiles = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/src', FilesystemIterator::SKIP_DOTS));
 foreach ($srcFiles as $file) {
